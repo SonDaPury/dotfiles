@@ -156,7 +156,7 @@ autocmd("FileType", {
       if not pcall(vim.cmd.close) then
         vim.cmd.bdelete()
       end
-    end, { buffer = args.buf, nowait = true, silent = true, desc = "Đóng cửa sổ tiện ích" })
+    end, { buf = args.buf, nowait = true, silent = true, desc = "Đóng cửa sổ tiện ích" })
   end,
 })
 
