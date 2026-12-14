@@ -1,4 +1,2 @@
-require("config.keymaps")
-require("config.options")
-require("config.autocmds")
-require("config.lazy")
+-- Entry point: điều phối quá trình khởi tạo config.
+-- Các module sẽ được require ở đây khi được triển khai (core, plugins, custom...).
