@@ -7,5 +7,6 @@
   "mini.bufremove": { "branch": "main", "commit": "8e9a7b793646c3a4dd7a9b6f70d5195a98d6e8ef" },
   "mini.icons": { "branch": "main", "commit": "5d58117d176c133f4cb5585ec8cb3450881c89a0" },
   "mini.indentscope": { "branch": "main", "commit": "9cc15a46d5082ee75b921b6be8c1f7784da7eea9" },
+  "mini.notify": { "branch": "main", "commit": "95531373d13c8b6d3a8e16ac7ce87d0a07e2f03f" },
   "solarized-osaka.nvim": { "branch": "main", "commit": "a21176efde15fab21fabda0bf2ba123ed6d7332d" }
 }
