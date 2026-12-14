@@ -1,0 +1,4 @@
+{
+  "lazy.nvim": { "branch": "stable", "commit": "85c7ff3711b730b4030d03144f6db6375044ae82" },
+  "solarized-osaka.nvim": { "branch": "main", "commit": "a21176efde15fab21fabda0bf2ba123ed6d7332d" }
+}
