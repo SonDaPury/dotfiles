@@ -2,5 +2,6 @@
 
 require("core.options")
 require("core.diagnostics")
+require("core.lsp")
 require("core.keymaps")
 require("core.autocmds")
