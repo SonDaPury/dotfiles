@@ -3,7 +3,7 @@
 --
 -- Already Neovim defaults (intentionally not set):
 --   hlsearch, incsearch, autoindent, autoread, swapfile, wrap,
---   history=10000, ttimeoutlen=50, shell=$SHELL.
+--   history=10000, ttimeoutlen=50, shell=$SHELL, termguicolors (auto-detected).
 -- Undo, swap and shada files live in stdpath("state"), outside this repository.
 
 local opt = vim.opt
@@ -25,7 +25,6 @@ opt.ignorecase = true
 opt.smartcase = true -- case-sensitive when the pattern has uppercase
 
 -- UI
-opt.termguicolors = true -- 24-bit true color
 opt.cursorline = true
 opt.signcolumn = "yes" -- fixed width, avoids text shifting
 opt.laststatus = 3 -- single global statusline
