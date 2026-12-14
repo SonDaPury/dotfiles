@@ -5,3 +5,6 @@ require("core.diagnostics")
 require("core.lsp")
 require("core.keymaps")
 require("core.autocmds")
+
+-- Plugin manager, after the core config.
+require("config.lazy")
