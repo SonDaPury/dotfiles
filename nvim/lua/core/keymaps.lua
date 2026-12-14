@@ -64,6 +64,21 @@ map("n", "<CR>", function()
   return "<Cmd>nohlsearch<CR>"
 end, { expr = true, desc = "Xóa highlight tìm kiếm" })
 
+-- Diagnostics ----------------------------------------------------------------
+-- [d / ]d (jump) and <C-w>d (float) are Neovim defaults, not redefined here.
+
+local diagnostics = require("core.diagnostics")
+
+map("n", "<leader>cd", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Xem diagnostics của dòng hiện tại" })
+map("n", "<leader>cl", function()
+  vim.diagnostic.setloclist({ open = true })
+end, { desc = "Đưa diagnostics của buffer vào location list" })
+map("n", "<leader>ud", diagnostics.toggle, { desc = "Bật/tắt diagnostics" })
+map("n", "<leader>ut", diagnostics.toggle_virtual_text, { desc = "Bật/tắt virtual text của diagnostics" })
+map("n", "<leader>uv", diagnostics.toggle_virtual_lines, { desc = "Bật/tắt virtual lines của diagnostics" })
+
 -- Navigation -----------------------------------------------------------------
 
 map("i", "<M-h>", "<Left>", { desc = "Di chuyển con trỏ sang trái" })
