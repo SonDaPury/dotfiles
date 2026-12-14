@@ -9,5 +9,6 @@
   "mini.indentscope": { "branch": "main", "commit": "9cc15a46d5082ee75b921b6be8c1f7784da7eea9" },
   "mini.notify": { "branch": "main", "commit": "95531373d13c8b6d3a8e16ac7ce87d0a07e2f03f" },
   "nvim-highlight-colors": { "branch": "main", "commit": "e4c7af0211866162d999ce0bdd6a029302e19139" },
-  "solarized-osaka.nvim": { "branch": "main", "commit": "a21176efde15fab21fabda0bf2ba123ed6d7332d" }
+  "solarized-osaka.nvim": { "branch": "main", "commit": "a21176efde15fab21fabda0bf2ba123ed6d7332d" },
+  "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
 }
