@@ -1,2 +1,3 @@
 -- Entry point: điều phối quá trình khởi tạo config.
--- Các module sẽ được require ở đây khi được triển khai (core, plugins, custom...).
+
+require("core.options")
