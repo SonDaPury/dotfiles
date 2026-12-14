@@ -140,6 +140,47 @@ code when a conflict, timeout, blocked MR, or API failure needs attention:
 - `3`: GitLab kept checking mergeability past the retry limit;
 - `4`: GitLab API or merge operation failed.
 
+## Revert a Yamaha merge request
+
+From this directory, run `make revert-mr` and paste the URL of a GitLab MR
+already merged into `develop`. This finds the Yamaha configuration whose local
+clone has the matching `origin`. It opens a separate revert MR for each of
+`develop`, `staging`, `uat`, and `main` with a verified change to undo. Merge
+the links printed in the summary manually.
+
+```bash
+make revert-mr-dry-run
+make revert-mr MR_URL='https://gitlab.example.com/group/yamaha/-/merge_requests/123'
+./revert-mr.sh --config config/yamaha_imp.conf --mr '!123'
+./revert-mr.sh --config config/yamaha_imp.conf --mr '!123' --apply
+```
+
+The direct command defaults to a dry run. It reads the GitLab API, fetches
+remote refs and tests the inverse in a temporary detached worktree without
+pushing, creating MRs or updating labels. The script uses only the temporary
+worktree for the revert and removes it after each branch. The MR source branch
+stays on `origin` and the script asks GitLab to delete it when the MR is merged.
+
+The script checks the actual develop merge or squash delta, exact commit IDs
+and matching patches. It reports conflicts, ambiguous matches and known
+cherry-picks whose patches differ for manual review and continues with the
+other branches. A branch with no match may still contain a cherry-pick whose
+patch and provenance were both changed. A complete clone and access to the
+original MR commit history are required. For a Yamaha configuration whose SSH
+origin uses a different host name from its GitLab web URL, pass `--config` to
+the direct command.
+
+Run `make revert-mr` again with the same URL after merging to add `Reverted`
+to the original develop MR and fully reverted promotion MRs. Other labels
+are preserved. Promotion MRs with changes outside the revert plan are reported
+for review. A rerun reuses verified open or merged revert MRs and can recover
+from a successful push followed by a failed MR creation if the remote branch
+still matches the planned revert. The command returns `2` when any branch
+needs attention and prints the results from the other branches as well.
+
+`make test` exercises the revert workflow with a temporary Git remote and a
+mock GitLab API. The revert test uses Python 3.9 or newer for the API mock.
+
 ## Project layout
 
 ```text

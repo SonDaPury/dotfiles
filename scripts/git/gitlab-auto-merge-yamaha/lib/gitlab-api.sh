@@ -85,6 +85,7 @@ gitlab_api_create_merge_request() {
   local source_branch="$1"
   local target_branch="$2"
   local title="$3"
+  local description="${4:-}"
   local remove_source=false
   [[ "$DELETE_SOURCE_BRANCH" == true ]] && remove_source=true
   local payload
@@ -92,11 +93,21 @@ gitlab_api_create_merge_request() {
     --arg source_branch "$source_branch" \
     --arg target_branch "$target_branch" \
     --arg title "$title" \
+    --arg description "$description" \
     --argjson remove_source_branch "$remove_source" \
-    '{source_branch: $source_branch, target_branch: $target_branch, title: $title, remove_source_branch: $remove_source_branch}')"
+    '{source_branch: $source_branch, target_branch: $target_branch, title: $title, remove_source_branch: $remove_source_branch}
+     + (if $description == "" then {} else {description: $description} end)')"
 
   gitlab_api_request POST "/projects/$PROJECT_ID/merge_requests" "$payload" || return
   gitlab_api_expect_status 201
+}
+
+gitlab_api_add_merge_request_label() {
+  local iid="$1" label="$2" payload
+  [[ "$iid" =~ ^[0-9]+$ ]] || return 1
+  payload="$(jq -cn --arg label "$label" '{add_labels: $label}')" || return
+  gitlab_api_request PUT "/projects/$PROJECT_ID/merge_requests/$iid" "$payload" || return
+  gitlab_api_expect_status 200
 }
 
 gitlab_api_get_merge_request() {

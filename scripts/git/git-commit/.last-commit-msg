@@ -1,3 +1,3 @@
-#19972: fix(warehouse-import-receipt): 🐛 fix lỗi Màn sửa phiếu nhập kho đang mất thông tin Quy cách đóng gói
+#22674: fix(ir): 🐛 fix Tạo IR hệ thống đang khồng cho chọn sản phẩm tương đương nếu hết hiệu lực báo giá
 
-https://snp-product.vti.com.vn/issues/19972
+https://snp-product.vti.com.vn/issues/22674

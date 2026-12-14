@@ -1,0 +1,84 @@
+
+onboarding = false
+
+[keys]
+# Prefix
+prefix = "ctrl+a"
+
+# Split panes
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# Pane navigation
+focus_pane_left = ""
+focus_pane_down = ""
+focus_pane_up = ""
+focus_pane_right = ""
+
+# Resize panes
+resize_pane_left = "prefix+h"
+resize_pane_down = "prefix+j"
+resize_pane_up = "prefix+k"
+resize_pane_right = "prefix+l"
+resize_mode = "prefix+r"
+
+# Zoom pane
+zoom = "prefix+m"
+
+# Detach session
+detach = "prefix+d"
+
+# Copy mode
+copy_mode = "prefix+["
+
+# Tab management
+new_tab = "prefix+c"
+next_tab = "prefix+n"
+previous_tab = "prefix+p"
+switch_tab = "prefix+1..9"
+rename_tab = "prefix+,"
+
+# Pane management
+close_pane = "prefix+x"
+
+# Herdr-specific
+toggle_sidebar = "prefix+b"
+workspace_picker = "prefix+w"
+goto = "prefix+g"
+reload_config = "prefix+shift+r"
+help = "prefix+?"
+
+[terminal]
+new_cwd = "follow"
+
+[ui]
+tab_bar_position = "bottom"
+
+# ==============================
+# Custom plugin keybindings
+# ==============================
+
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "local.vim-navigator.left"
+description = "Vim-aware pane left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "local.vim-navigator.down"
+description = "Vim-aware pane down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "local.vim-navigator.up"
+description = "Vim-aware pane up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "local.vim-navigator.right"
+description = "Vim-aware pane right"
+
