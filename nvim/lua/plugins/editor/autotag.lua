@@ -45,7 +45,7 @@ return {
   "windwp/nvim-ts-autotag",
   ft = filetypes,
   keys = {
-    { "<leader>ug", toggle, desc = "Bật/tắt auto tag (buffer)" },
+    { "<leader>ur", toggle, desc = "Bật/tắt auto tag (buffer)" },
   },
   opts = {
     opts = {
