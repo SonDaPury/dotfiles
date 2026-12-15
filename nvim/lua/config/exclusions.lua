@@ -20,6 +20,7 @@ M.filetypes = {
   "mininotify",
   "which_key",
   "dropbar_menu",
+  "grug-far",
 }
 
 -- Pattern Lua khớp với đường dẫn (đã chuẩn hóa dấu /) của file sinh tự động

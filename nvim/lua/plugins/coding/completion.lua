@@ -20,6 +20,7 @@ local excluded_filetypes = {
   "which_key",
   "dropbar_menu",
   "dropbar_menu_fzf",
+  "grug-far",
   "notify",
   "TelescopePrompt",
 }
