@@ -7,6 +7,23 @@
 -- của plugin (DiagnosticError/Warn/Info/Hint/Ok).
 local duration = 3000
 
+-- Hàm vim.notify do mini.notify tạo; dùng để biết mini.notify có đang là
+-- provider thật sự không (plugin khác có thể đã ghi đè vim.notify).
+local mini_notify
+
+local function is_active()
+  return mini_notify ~= nil and vim.notify == mini_notify
+end
+
+-- Lịch sử thông báo chỉ có ý nghĩa khi mini.notify đang nhận mọi vim.notify().
+local function show_history()
+  if not is_active() then
+    vim.api.nvim_echo({ { "mini.notify không phải hệ thống notify đang dùng", "WarningMsg" } }, true, {})
+    return
+  end
+  require("mini.notify").show_history()
+end
+
 return {
   "nvim-mini/mini.notify",
   lazy = false, -- khởi tạo sớm để nhận thông báo từ các plugin khác
@@ -19,13 +36,7 @@ return {
       end,
       desc = "Đóng tất cả thông báo",
     },
-    {
-      "<leader>nh",
-      function()
-        require("mini.notify").show_history()
-      end,
-      desc = "Xem lịch sử thông báo",
-    },
+    { "<leader>nh", show_history, desc = "Xem lịch sử thông báo" },
   },
   opts = {
     lsp_progress = { enable = true },
@@ -37,7 +48,7 @@ return {
   config = function(_, opts)
     local notify = require("mini.notify")
     notify.setup(opts)
-    vim.notify = notify.make_notify({
+    mini_notify = notify.make_notify({
       ERROR = { duration = duration },
       WARN = { duration = duration },
       INFO = { duration = duration },
@@ -45,5 +56,6 @@ return {
       DEBUG = { duration = duration },
       TRACE = { duration = duration },
     })
+    vim.notify = mini_notify
   end,
 }
