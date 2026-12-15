@@ -21,6 +21,14 @@ M.filetypes = {
   "which_key",
   "dropbar_menu",
   "grug-far",
+  "dap-repl",
+  "dap-float",
+  "dapui_scopes",
+  "dapui_breakpoints",
+  "dapui_stacks",
+  "dapui_watches",
+  "dapui_console",
+  "dapui_hover",
 }
 
 -- Pattern Lua khớp với đường dẫn (đã chuẩn hóa dấu /) của file sinh tự động
