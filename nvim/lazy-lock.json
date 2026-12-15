@@ -17,6 +17,7 @@
   "mini.indentscope": { "branch": "main", "commit": "9cc15a46d5082ee75b921b6be8c1f7784da7eea9" },
   "mini.notify": { "branch": "main", "commit": "95531373d13c8b6d3a8e16ac7ce87d0a07e2f03f" },
   "mini.pairs": { "branch": "main", "commit": "e332261859814c307e72458222070f84b6d6f4e8" },
+  "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "neo-tree.nvim": { "branch": "v3.x", "commit": "1a14083046d96e88e361d1da00761c40d45012f3" },
   "nui.nvim": { "branch": "main", "commit": "10fc361835c856ba4233ef5ea135b919bf3dce97" },
   "nvim-highlight-colors": { "branch": "main", "commit": "e4c7af0211866162d999ce0bdd6a029302e19139" },
