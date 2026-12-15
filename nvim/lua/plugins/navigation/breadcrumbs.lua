@@ -36,8 +36,9 @@ local function enable(buf, win)
   then
     return false
   end
+  -- File lớn (cùng ngưỡng với Treesitter): không gắn breadcrumb.
   local stat = vim.uv.fs_stat(name)
-  return not (stat and stat.size > 1024 * 1024)
+  return not (stat and stat.size > 1024 * 1024) and vim.api.nvim_buf_line_count(buf) <= 20000
 end
 
 -- <leader>ub: bật/tắt breadcrumb cho mọi window.

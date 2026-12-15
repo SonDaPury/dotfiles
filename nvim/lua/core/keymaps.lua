@@ -452,3 +452,22 @@ map({ "n", "x" }, "<C-M-Down>", primary_only(function()
 end), { desc = "Thêm con trỏ phía dưới (multi-cursor)" })
 map({ "n", "x" }, "<M-LeftMouse>", primary_only(toggle_cursor_at_mouse), { desc = "Bật/tắt con trỏ tại vị trí chuột (multi-cursor)" })
 map("n", "<Esc>", primary_only(exit_multicursor), { desc = "Thoát multi-cursor" })
+
+-- Treesitter ---------------------------------------------------------------------
+-- Công cụ native; parser do plugins/coding/treesitter.lua cài.
+
+map("n", "<leader>ci", vim.show_pos, { desc = "Xem highlight/capture tại con trỏ" })
+map("n", "<leader>cI", vim.treesitter.inspect_tree, { desc = "Mở cây cú pháp Treesitter" })
+-- Chỉ bật/tắt highlight; fold, indent, textobjects và semantic tokens giữ nguyên.
+-- Khi tắt, Neovim tự trả lại syntax regex (native).
+map("n", "<leader>uT", function()
+  local buf = vim.api.nvim_get_current_buf()
+  if vim.treesitter.highlighter.active[buf] then
+    vim.treesitter.stop(buf)
+    vim.notify("Đã tắt Treesitter highlight", vim.log.levels.INFO, { title = "Treesitter" })
+  elseif pcall(vim.treesitter.start, buf) then
+    vim.notify("Đã bật Treesitter highlight", vim.log.levels.INFO, { title = "Treesitter" })
+  else
+    vim.notify("Buffer không có parser Treesitter", vim.log.levels.WARN, { title = "Treesitter" })
+  end
+end, { desc = "Bật/tắt Treesitter highlight" })
