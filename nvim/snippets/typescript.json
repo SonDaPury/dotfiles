@@ -1,0 +1,17 @@
+{
+  "Type Alias": {
+    "prefix": "type",
+    "body": ["type ${1:Name} = {", "\t${2:key}: ${3:string};", "};$0"],
+    "description": "Type alias"
+  },
+  "Exported Type Alias": {
+    "prefix": "etype",
+    "body": ["export type ${1:Name} = {", "\t${2:key}: ${3:string};", "};$0"],
+    "description": "Exported type alias"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["enum ${1:Name} {", "\t${2:Member},", "}$0"],
+    "description": "Enum"
+  }
+}

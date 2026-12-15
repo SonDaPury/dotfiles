@@ -1,0 +1,52 @@
+{
+  "React Arrow Function Component Default Export": {
+    "prefix": "rafce",
+    "body": ["const ${1:${TM_FILENAME_BASE}} = () => {", "\treturn (", "\t\t<div>$0</div>", "\t);", "};", "", "export default ${1};"],
+    "description": "Arrow function component, default export"
+  },
+  "React Arrow Function Component Named Export": {
+    "prefix": "rafc",
+    "body": ["export const ${1:${TM_FILENAME_BASE}} = () => {", "\treturn (", "\t\t<div>$0</div>", "\t);", "};"],
+    "description": "Arrow function component, named export"
+  },
+  "React Function Component Default Export": {
+    "prefix": "rfce",
+    "body": ["function ${1:${TM_FILENAME_BASE}}() {", "\treturn (", "\t\t<div>$0</div>", "\t);", "}", "", "export default ${1};"],
+    "description": "Function component, default export"
+  },
+  "React Function Component Named Export": {
+    "prefix": "rfc",
+    "body": ["export function ${1:${TM_FILENAME_BASE}}() {", "\treturn (", "\t\t<div>$0</div>", "\t);", "}"],
+    "description": "Function component, named export"
+  },
+  "React Arrow Function Component With Props": {
+    "prefix": "rafcp",
+    "body": ["const ${1:${TM_FILENAME_BASE}} = ({ ${2:children} }) => {", "\treturn (", "\t\t<div>$0</div>", "\t);", "};", "", "export default ${1};"],
+    "description": "Arrow function component with destructured props"
+  },
+  "React Function Component With Props": {
+    "prefix": "rfcp",
+    "body": ["function ${1:${TM_FILENAME_BASE}}({ ${2:children} }) {", "\treturn (", "\t\t<div>$0</div>", "\t);", "}", "", "export default ${1};"],
+    "description": "Function component with destructured props"
+  },
+  "useState": {
+    "prefix": ["useState", "us"],
+    "body": ["const [${1:state}, ${2:setState}] = useState(${3:initialValue});$0"],
+    "description": "React useState"
+  },
+  "useRef": {
+    "prefix": ["useRef", "ur"],
+    "body": ["const ${1:ref} = useRef(${2:null});$0"],
+    "description": "React useRef"
+  },
+  "useReducer": {
+    "prefix": ["useReducer", "urd"],
+    "body": ["const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState});$0"],
+    "description": "React useReducer"
+  },
+  "createContext": {
+    "prefix": "createContext",
+    "body": ["const ${1:My}Context = createContext(${2:null});$0"],
+    "description": "React createContext"
+  }
+}

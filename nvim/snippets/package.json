@@ -1,0 +1,14 @@
+{
+  "name": "custom-neovim-snippets",
+  "contributes": {
+    "snippets": [
+      { "language": ["javascriptreact", "typescriptreact"], "path": "./react-hooks.json" },
+      { "language": "javascriptreact", "path": "./react.json" },
+      { "language": "typescriptreact", "path": "./react-ts.json" },
+      { "language": ["typescript", "typescriptreact"], "path": "./typescript.json" },
+      { "language": "scss", "path": "./scss.json" },
+      { "language": "lua", "path": "./lua.json" },
+      { "language": "nvim-lua", "path": "./nvim.json" }
+    ]
+  }
+}

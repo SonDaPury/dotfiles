@@ -1,0 +1,92 @@
+{
+  "Keymap": {
+    "prefix": "vmap",
+    "body": ["vim.keymap.set(\"${1:n}\", \"${2:lhs}\", ${3:rhs}, { desc = \"${4:Mô tả}\" })$0"],
+    "description": "vim.keymap.set()"
+  },
+  "Option": {
+    "prefix": "vopt",
+    "body": ["vim.opt.${1:option} = ${2:value}$0"],
+    "description": "vim.opt"
+  },
+  "Autocmd": {
+    "prefix": "vau",
+    "body": ["vim.api.nvim_create_autocmd(\"${1:BufEnter}\", {", "\tgroup = ${2:group},", "\tpattern = \"${3:*}\",", "\tdesc = \"${4:Mô tả}\",", "\tcallback = function(args)", "\t\t$0", "\tend,", "})"],
+    "description": "nvim_create_autocmd()"
+  },
+  "Augroup": {
+    "prefix": "vaug",
+    "body": ["local ${1:group} = vim.api.nvim_create_augroup(\"${2:name}\", { clear = true })$0"],
+    "description": "nvim_create_augroup()"
+  },
+  "User Command": {
+    "prefix": "vcmd",
+    "body": ["vim.api.nvim_create_user_command(\"${1:Name}\", function(opts)", "\t$0", "end, { nargs = ${2:0}, desc = \"${3:Mô tả}\" })"],
+    "description": "nvim_create_user_command()"
+  },
+  "Notify": {
+    "prefix": "vnotify",
+    "body": ["vim.notify(${1:\"message\"}, vim.log.levels.${2|INFO,WARN,ERROR,DEBUG|})$0"],
+    "description": "vim.notify()"
+  },
+  "Highlight": {
+    "prefix": "vhl",
+    "body": ["vim.api.nvim_set_hl(0, \"${1:Group}\", { ${2:link = \"${3:Normal}\"} })$0"],
+    "description": "nvim_set_hl()"
+  },
+  "Create Buffer": {
+    "prefix": "vbuf",
+    "body": ["local ${1:buf} = vim.api.nvim_create_buf(${2:false}, ${3:true})$0"],
+    "description": "nvim_create_buf()"
+  },
+  "Open Window": {
+    "prefix": "vwin",
+    "body": ["local ${1:win} = vim.api.nvim_open_win(${2:buf}, ${3:true}, {", "\trelative = \"${4:editor}\",", "\twidth = ${5:60},", "\theight = ${6:20},", "\trow = ${7:5},", "\tcol = ${8:10},", "\tborder = \"rounded\",", "})$0"],
+    "description": "nvim_open_win()"
+  },
+  "Schedule": {
+    "prefix": "vschedule",
+    "body": ["vim.schedule(function()", "\t$0", "end)"],
+    "description": "vim.schedule()"
+  },
+  "LSP Config": {
+    "prefix": "vlspconfig",
+    "body": ["vim.lsp.config(\"${1:server}\", {", "\tsettings = {", "\t\t$0", "\t},", "})"],
+    "description": "vim.lsp.config()"
+  },
+  "LSP Enable": {
+    "prefix": "vlspenable",
+    "body": ["vim.lsp.enable(\"${1:server}\")$0"],
+    "description": "vim.lsp.enable()"
+  },
+  "LspAttach Autocmd": {
+    "prefix": "vlspattach",
+    "body": ["vim.api.nvim_create_autocmd(\"LspAttach\", {", "\tgroup = vim.api.nvim_create_augroup(\"${1:user_lsp_attach}\", { clear = true }),", "\tcallback = function(args)", "\t\tlocal client = vim.lsp.get_client_by_id(args.data.client_id)", "\t\tif not client then", "\t\t\treturn", "\t\tend", "\t\t$0", "\tend,", "})"],
+    "description": "LspAttach autocmd"
+  },
+  "Lazy Plugin": {
+    "prefix": "lazyplugin",
+    "body": ["return {", "\t\"${1:owner/repo}\",", "\tevent = \"${2:VeryLazy}\",", "\topts = {", "\t\t$0", "\t},", "}"],
+    "description": "lazy.nvim plugin spec"
+  },
+  "Lazy Keys": {
+    "prefix": "lazykeys",
+    "body": ["keys = {", "\t{ \"${1:lhs}\", ${2:rhs}, desc = \"${3:Mô tả}\" },", "},$0"],
+    "description": "lazy.nvim keys"
+  },
+  "Lazy Opts": {
+    "prefix": "lazyopts",
+    "body": ["opts = {", "\t$0", "},"],
+    "description": "lazy.nvim opts"
+  },
+  "Lua Module": {
+    "prefix": "luamodule",
+    "body": ["local M = {}", "", "$0", "", "return M"],
+    "description": "Lua module"
+  },
+  "Lua Module With Setup": {
+    "prefix": "luasetup",
+    "body": ["local M = {}", "", "M.config = {", "\t$1", "}", "", "function M.setup(opts)", "\tM.config = vim.tbl_deep_extend(\"force\", M.config, opts or {})", "\t$0", "end", "", "return M"],
+    "description": "Lua module có setup()"
+  }
+}

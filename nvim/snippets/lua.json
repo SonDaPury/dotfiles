@@ -1,0 +1,32 @@
+{
+  "Class With Metatable": {
+    "prefix": "lclass",
+    "body": ["local ${1:Class} = {}", "${1}.__index = ${1}", "", "function ${1}.new(${2})", "\tlocal self = setmetatable({}, ${1})", "\t$0", "\treturn self", "end"],
+    "description": "Lua class với metatable"
+  },
+  "Setmetatable": {
+    "prefix": "setmeta",
+    "body": ["setmetatable(${1:tbl}, { __index = ${2:base} })$0"],
+    "description": "setmetatable"
+  },
+  "Param Annotation": {
+    "prefix": "@param",
+    "body": ["---@param ${1:name} ${2:type}$0"],
+    "description": "LuaLS @param"
+  },
+  "Return Annotation": {
+    "prefix": "@return",
+    "body": ["---@return ${1:type}$0"],
+    "description": "LuaLS @return"
+  },
+  "Class Annotation": {
+    "prefix": "@class",
+    "body": ["---@class ${1:Name}", "---@field ${2:name} ${3:type}$0"],
+    "description": "LuaLS @class"
+  },
+  "Type Annotation": {
+    "prefix": "@type",
+    "body": ["---@type ${1:type}$0"],
+    "description": "LuaLS @type"
+  }
+}
