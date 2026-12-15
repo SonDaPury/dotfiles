@@ -146,6 +146,33 @@ end
 
 local highlight_group = vim.api.nvim_create_augroup("core_lsp_document_highlight", { clear = true })
 
+-- Như vim.lsp.buf.document_highlight nhưng không hiện lỗi: đây là request tự
+-- động lúc CursorHold, lỗi tạm thời của server (vd. tsserver cũ báo "Could not
+-- find source file") chỉ ghi vào LSP log. Bỏ kết quả nếu con trỏ đã đi chỗ khác.
+local function document_highlight()
+  local buf = vim.api.nvim_get_current_buf()
+  local win = vim.api.nvim_get_current_win()
+  local cursor = vim.api.nvim_win_get_cursor(win)
+  local method = "textDocument/documentHighlight"
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf, method = method })) do
+    local params = vim.lsp.util.make_position_params(win, client.offset_encoding)
+    client:request(method, params, function(err, result)
+      if err then
+        vim.lsp.log.debug("documentHighlight", client.name, err.message)
+        return
+      end
+      if not vim.api.nvim_buf_is_valid(buf) or not vim.api.nvim_win_is_valid(win) then
+        return
+      end
+      local now = vim.api.nvim_win_get_cursor(win)
+      if vim.api.nvim_win_get_buf(win) ~= buf or now[1] ~= cursor[1] or now[2] ~= cursor[2] then
+        return
+      end
+      vim.lsp.util.buf_highlight_references(buf, result or {}, client.offset_encoding)
+    end, buf)
+  end
+end
+
 local function enable_document_highlight(buf)
   if #vim.api.nvim_get_autocmds({ group = highlight_group, buf = buf }) > 0 then
     return
@@ -154,7 +181,7 @@ local function enable_document_highlight(buf)
     group = highlight_group,
     buf = buf,
     desc = "Highlight tham chiếu của symbol dưới con trỏ",
-    callback = vim.lsp.buf.document_highlight,
+    callback = document_highlight,
   })
   vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
     group = highlight_group,
