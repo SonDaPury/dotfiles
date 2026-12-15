@@ -2,9 +2,11 @@
 -- config/formatters.lua; Mason cài đặt (plugins/coding/mason.lua). Không có
 -- formatter khả dụng thì Conform gọi LSP formatting native (lsp_format = "fallback").
 --
--- Save pipeline (một BufWritePre duy nhất, module này điều phối): format đồng
--- bộ qua Conform nếu Format on Save được bật, rồi Neovim ghi file. Có timeout;
--- lỗi formatter không chặn việc lưu.
+-- Save pipeline (một BufWritePre duy nhất, module này điều phối):
+--   1. ESLint Fix All (util/eslint.lua, thuộc Linting) nếu được bật
+--   2. Format đồng bộ qua Conform nếu Format on Save được bật
+--   3. Neovim ghi file; external linting chạy ở BufWritePost (linting.lua)
+-- Mỗi bước có timeout riêng; lỗi của một bước không chặn bước sau hay việc lưu.
 
 -- Format on Save: trạng thái theo session. vim.g.format_on_save = false tắt toàn
 -- cục; vim.b.format_on_save = false tắt riêng buffer. Toàn cục ưu tiên cao nhất.
@@ -144,13 +146,17 @@ local function formatters_by_ft()
   return by_ft
 end
 
--- Save pipeline: format đồng bộ trước khi ghi file.
+-- Save pipeline: ESLint fix rồi format, đồng bộ, trước khi ghi file.
 local function save_pipeline(args)
   local buf = args.buf
+  local ok, err = pcall(require("util.eslint").fix_on_save, buf)
+  if not ok then
+    vim.notify(("ESLint fix on save lỗi: %s"):format(err), vim.log.levels.WARN)
+  end
   local opts = format_on_save(buf)
   if opts then
     -- Conform tự báo lỗi formatter/timeout; pcall để lỗi bất ngờ không chặn việc lưu.
-    local ok, err = pcall(require("conform").format, vim.tbl_extend("force", opts, { bufnr = buf, async = false }))
+    ok, err = pcall(require("conform").format, vim.tbl_extend("force", opts, { bufnr = buf, async = false }))
     if not ok then
       vim.notify(("Format on save lỗi: %s"):format(err), vim.log.levels.WARN)
     end
@@ -177,11 +183,11 @@ return {
     { "<leader>uF", toggle_buffer, desc = "Bật/tắt format on save (buffer)" },
   },
   init = function()
-    -- Một BufWritePre duy nhất cho save pipeline. Đăng ký ở init (lúc khởi động)
-    -- nên lần lưu đầu đã chạy; không dùng format_on_save của Conform.
+    -- Một BufWritePre duy nhất cho cả ESLint fix và format. Đăng ký ở init (lúc
+    -- khởi động) nên lần lưu đầu đã chạy; không dùng format_on_save của Conform.
     vim.api.nvim_create_autocmd("BufWritePre", {
       group = vim.api.nvim_create_augroup("plugins_save_pipeline", { clear = true }),
-      desc = "Format trước khi lưu",
+      desc = "ESLint fix rồi format trước khi lưu",
       callback = save_pipeline,
     })
   end,

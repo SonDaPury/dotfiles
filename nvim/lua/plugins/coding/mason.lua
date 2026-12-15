@@ -10,9 +10,9 @@ return {
       { "<leader>cm", "<Cmd>Mason<CR>", desc = "Mở Mason" },
     },
     -- Development tools (formatter, linter, debug adapter) KHÔNG phải LSP server.
-    -- Formatter đọc từ config/formatters.lua; module khác (Linting, Debugging)
-    -- thêm tên package Mason vào đây:
-    --   { "mason-org/mason.nvim", opts = { ensure_installed = { "shellcheck" } } }
+    -- Formatter/linter đọc từ config/formatters.lua và config/linters.lua; module
+    -- khác (Debugging...) thêm tên package Mason vào đây:
+    --   { "mason-org/mason.nvim", opts = { ensure_installed = { "codelldb" } } }
     opts_extend = { "ensure_installed" },
     opts = {
       ensure_installed = {},
@@ -26,9 +26,9 @@ return {
       },
     },
     config = function(_, opts)
-      -- Tools = ensure_installed của các module + formatter trong
-      -- config/formatters.lua (enabled ~= false, mason ~= false). Khử trùng
-      -- theo tên package.
+      -- Tools = ensure_installed của các module + formatter/linter trong
+      -- config/formatters.lua và config/linters.lua (enabled ~= false, mason ~=
+      -- false). Khử trùng theo tên package (vd. ruff, taplo dùng chung).
       local tools, seen = {}, {}
       local function add(name)
         if not seen[name] then
@@ -39,7 +39,7 @@ return {
       for _, name in ipairs(opts.ensure_installed or {}) do
         add(name)
       end
-      for _, specs in ipairs({ require("config.formatters").formatters }) do
+      for _, specs in ipairs({ require("config.formatters").formatters, require("config.linters").linters }) do
         local names = vim.tbl_keys(specs)
         table.sort(names)
         for _, name in ipairs(names) do
