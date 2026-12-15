@@ -1,6 +1,6 @@
 -- Statusline: lualine with one global statusline for all splits.
--- Theme: solarized-osaka's own lualine theme; it uses a solid statusline
--- background (base03) regardless of the colorscheme's transparency.
+-- Theme: "auto", derived from the current colorscheme (lualine reloads it
+-- on ColorScheme, so the picker's live preview updates the statusline).
 -- Icons come from mini.icons through its nvim-web-devicons mock.
 -- Git info is read by lualine itself (no Git plugin); diagnostics come from
 -- vim.diagnostic and LSP clients from vim.lsp.

@@ -1,5 +1,5 @@
 -- Floating filename label pinned to the top-right corner of every window.
--- Colors come from solarized-osaka's InclineNormal / InclineNormalNC groups
+-- Colors come from the colorscheme's InclineNormal / InclineNormalNC groups
 -- (focused / unfocused window); icons from mini.icons.
 
 return {

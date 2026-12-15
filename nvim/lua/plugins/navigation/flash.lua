@@ -1,6 +1,6 @@
 -- Quick navigation: flash.nvim (jump, treesitter, remote).
 -- Không tích hợp vào `/`, `?`, `f`, `F`, `t`, `T`: các motion native giữ nguyên.
--- Màu lấy từ highlight groups của colorscheme (solarized-osaka có sẵn cho flash);
+-- Màu lấy từ highlight groups của colorscheme (nhiều colorscheme có sẵn cho flash);
 -- backdrop chỉ đổi màu chữ nên không đụng tới nền trong suốt.
 
 -- Không hoạt động trong các cửa sổ tiện ích, file explorer, terminal, picker.

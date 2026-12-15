@@ -1,6 +1,6 @@
 -- File explorer: neo-tree ở sidebar bên trái, chỉ dùng hai source
 -- `filesystem` (Explorer) và `git_status` (Source Control).
--- Icons qua mini.icons (mock nvim-web-devicons), màu từ solarized-osaka.
+-- Icons qua mini.icons (mock nvim-web-devicons), màu từ colorscheme hiện tại.
 
 -- Toggle: mở lại đúng source, thư mục gốc, các thư mục đã mở rộng và vị trí
 -- con trỏ của lần trước (state của neo-tree được giữ khi đóng cửa sổ).
@@ -43,8 +43,12 @@ local function expand_or_open(state)
   state.commands.open(state)
 end
 
--- Giữ nền trong suốt: solarized-osaka tô nền sidebar cho neo-tree.
+-- Giữ nền trong suốt: nhiều colorscheme tô nền sidebar cho neo-tree. Chỉ áp
+-- dụng khi colorscheme đang trong suốt (Normal không có nền).
 local function transparent_background()
+  if vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg then
+    return
+  end
   for _, group in ipairs({ "NeoTreeNormal", "NeoTreeNormalNC", "NeoTreeEndOfBuffer" }) do
     local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
     hl.bg = nil

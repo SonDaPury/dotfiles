@@ -1,5 +1,5 @@
 -- Indent guides (indent-blankline, dashed, low contrast) + active scope
--- (mini.indentscope, solid, highlighted). Colors come from solarized-osaka's
+-- (mini.indentscope, solid, highlighted). Colors come from the colorscheme's
 -- IblIndent and MiniIndentscopeSymbol groups; neither sets a background, so
 -- the transparent background is kept.
 

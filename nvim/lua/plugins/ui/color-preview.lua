@@ -30,7 +30,7 @@ return {
   event = { "BufReadPost", "BufNewFile" },
   keys = {
     {
-      "<leader>uC",
+      "<leader>uP",
       function()
         require("nvim-highlight-colors").toggle()
       end,

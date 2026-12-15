@@ -111,26 +111,37 @@ return {
           return table.concat(parts, " ")
         end,
       },
-      -- Make the current buffer stand out: with the transparent colorscheme
-      -- every tab shares the terminal background, so give the selected one a
-      -- ivory background (Solarized base3) with dark bold text.
+      -- Làm nổi buffer đang mở: với nền trong suốt mọi tab cùng màu nền
+      -- terminal, nên tab được chọn đảo màu của Normal (nền = màu chữ, chữ =
+      -- màu nền). Theme tối ra nền sáng chữ tối, theme sáng ngược lại. Hàm
+      -- chạy lại mỗi khi đổi colorscheme (bufferline tự xử lý ColorScheme).
       highlights = function(defaults)
-        local c = require("solarized-osaka.colors").setup()
+        local function color(group, attr)
+          return vim.api.nvim_get_hl(0, { name = group, link = false })[attr]
+        end
+        local bg = color("Normal", "fg")
+        -- Nền trong suốt: Normal không có bg, lấy nền của float/popup/statusline.
+        local fg = color("Normal", "bg")
+          or color("NormalFloat", "bg")
+          or color("Pmenu", "bg")
+          or color("StatusLine", "bg")
+          or (vim.o.background == "dark" and "Black" or "White")
+        local accent = color("WarningMsg", "fg") or color("Special", "fg")
         local hl = vim.deepcopy(defaults.highlights)
         for name, group in pairs(hl) do
           if name:match("_selected$") then
-            group.bg = c.base3
+            group.bg = bg
           end
         end
         local function set(name, attrs)
           hl[name] = vim.tbl_extend("force", hl[name] or {}, attrs)
         end
-        set("buffer_selected", { fg = c.base04, bold = true, italic = false })
-        -- Other text on the tab must stay readable on the light background.
-        set("close_button_selected", { fg = c.base04 })
-        set("duplicate_selected", { fg = c.base01 })
-        set("numbers_selected", { fg = c.base04 })
-        set("indicator_selected", { fg = c.yellow500 })
+        set("buffer_selected", { fg = fg, bold = true, italic = false })
+        -- Chữ khác trên tab được chọn cũng phải đọc được trên nền đảo màu.
+        set("close_button_selected", { fg = fg })
+        set("duplicate_selected", { fg = fg, italic = true })
+        set("numbers_selected", { fg = fg })
+        set("indicator_selected", { fg = accent })
         return hl
       end,
     },

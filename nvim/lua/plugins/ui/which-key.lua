@@ -1,5 +1,5 @@
 -- Gợi ý keymaps: which-key tự nhận diện keymaps đã đăng ký và hiển thị `desc`.
--- Icons lấy từ mini.icons, màu từ solarized-osaka (plugin có sẵn highlight
+-- Icons lấy từ mini.icons, màu từ colorscheme hiện tại (plugin có sẵn highlight
 -- cho which-key). Không đụng tới 'timeoutlen' của core.
 
 -- Chỉ các group đã có keymap thực tế. Group mới (Find, Git, Search, Terminal,
