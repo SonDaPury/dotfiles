@@ -107,6 +107,9 @@ return {
       -- mapping thụt lề của core/keymaps.lua.
       ["<Tab>"] = { "snippet_forward", "fallback" },
       ["<S-Tab>"] = { "snippet_backward", "fallback" },
+      -- Signature help thủ công: hiện, đang hiện thì đóng; không có Blink
+      -- signature (buffer bị loại trừ) thì giữ hành vi mặc định của <C-k>.
+      ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
     },
 
     completion = {
@@ -183,8 +186,20 @@ return {
 
     fuzzy = { implementation = "prefer_rust_with_warning" },
 
-    -- Giữ signature help native (<C-k> trong Insert, gK).
-    signature = { enabled = false },
+    -- Signature help trong Insert mode do Blink đảm nhận (tự hiện theo trigger
+    -- character của LSP server, <C-k> thủ công). Normal mode dùng gK native
+    -- (core/lsp.lua). Highlight: BlinkCmpSignatureHelp* của colorscheme.
+    signature = {
+      enabled = true,
+      trigger = { enabled = true },
+      window = {
+        border = "rounded",
+        max_width = 80,
+        max_height = 12,
+        scrollbar = true,
+        show_documentation = true,
+      },
+    },
 
     -- Giữ completion native của command-line và terminal.
     cmdline = { enabled = false },

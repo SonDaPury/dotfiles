@@ -4,7 +4,8 @@
 -- Diagnostics được cấu hình trong core/diagnostics.lua.
 --
 -- Mặc định native được giữ nguyên: semantic tokens, gr* (gra, grn, grr...),
--- <C-s> signature help, omnifunc, tagfunc, formatexpr.
+-- <C-s> signature help, omnifunc, tagfunc, formatexpr. Signature help trong
+-- Insert mode (tự động và <C-k>) thuộc Blink (plugins/coding/completion.lua).
 -- Inlay hints và code lens mặc định tắt (native), bật theo buffer bằng keymap.
 
 local M = {}
@@ -72,15 +73,6 @@ M.keys = {
   {
     "n",
     "gK",
-    function()
-      vim.lsp.buf.signature_help(float_opts)
-    end,
-    method = "textDocument/signatureHelp",
-    desc = "Xem chữ ký hàm",
-  },
-  {
-    "i",
-    "<C-k>",
     function()
       vim.lsp.buf.signature_help(float_opts)
     end,
