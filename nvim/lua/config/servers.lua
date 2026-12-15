@@ -22,6 +22,11 @@ return {
   eslint = {},
   emmet_language_server = {},
 
+  -- Docker: dockerls cho Dockerfile, docker_language_server (chính thức của
+  -- Docker) cho Compose và Bake.
+  dockerls = {},
+  docker_language_server = {},
+
   -- Game development & lập trình chung
   lua_ls = {},
   clangd = {},
