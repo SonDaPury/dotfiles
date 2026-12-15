@@ -10,8 +10,9 @@ return {
       { "<leader>cm", "<Cmd>Mason<CR>", desc = "Mở Mason" },
     },
     -- Development tools (formatter, linter, debug adapter) KHÔNG phải LSP server.
-    -- Module Formatting/Linting/Debugging thêm tên package Mason vào đây:
-    --   { "mason-org/mason.nvim", opts = { ensure_installed = { "stylua" } } }
+    -- Formatter đọc từ config/formatters.lua; module khác (Linting, Debugging)
+    -- thêm tên package Mason vào đây:
+    --   { "mason-org/mason.nvim", opts = { ensure_installed = { "shellcheck" } } }
     opts_extend = { "ensure_installed" },
     opts = {
       ensure_installed = {},
@@ -25,10 +26,33 @@ return {
       },
     },
     config = function(_, opts)
-      local tools = opts.ensure_installed or {}
+      -- Tools = ensure_installed của các module + formatter trong
+      -- config/formatters.lua (enabled ~= false, mason ~= false). Khử trùng
+      -- theo tên package.
+      local tools, seen = {}, {}
+      local function add(name)
+        if not seen[name] then
+          seen[name] = true
+          tools[#tools + 1] = name
+        end
+      end
+      for _, name in ipairs(opts.ensure_installed or {}) do
+        add(name)
+      end
+      for _, specs in ipairs({ require("config.formatters").formatters }) do
+        local names = vim.tbl_keys(specs)
+        table.sort(names)
+        for _, name in ipairs(names) do
+          local spec = specs[name]
+          if spec.enabled ~= false and spec.mason ~= false then
+            add(spec.mason_package or name)
+          end
+        end
+      end
       opts.ensure_installed = nil
       require("mason").setup(opts)
-      if #tools == 0 then
+      -- Như mason-lspconfig: không tự cài khi chạy headless (script, CI).
+      if #tools == 0 or #vim.api.nvim_list_uis() == 0 then
         return
       end
 
@@ -40,7 +64,17 @@ return {
           if not ok then
             vim.notify(("Mason không có package `%s`"):format(name), vim.log.levels.WARN, { title = "Mason" })
           elseif not pkg:is_installed() and not pkg:is_installing() then
-            pkg:install()
+            pkg:install({}, function(success, err)
+              if not success then
+                vim.schedule(function()
+                  vim.notify(
+                    ("Cài `%s` thất bại: %s"):format(name, tostring(err)),
+                    vim.log.levels.ERROR,
+                    { title = "Mason" }
+                  )
+                end)
+              end
+            end)
           end
         end
       end)
