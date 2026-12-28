@@ -1,12 +1,13 @@
 -- Debugging: nvim-dap (engine), nvim-dap-ui (giao diện), nvim-dap-virtual-text
--- (giá trị biến inline). Chỉ hạ tầng, chưa có debug adapter cho ngôn ngữ nào.
+-- (giá trị biến inline). Chỉ hạ tầng; adapter của từng ngôn ngữ ở file riêng
+-- (C/C++: debugging-cpp.lua).
 --
 -- Thêm ngôn ngữ sau này (không cần sửa file này):
 --   - Cài adapter qua Mason (ensure_installed của mason.lua, vd. "codelldb").
 --   - Khai báo dap.adapters.<tên> và dap.configurations.<filetype> trong
 --     module của ngôn ngữ đó, hoặc dùng .vscode/launch.json của project
 --     (nvim-dap tự đọc khi bắt đầu session).
--- Chưa có cấu hình: <F5> chỉ báo "No configuration found" của nvim-dap.
+-- Ngôn ngữ chưa có cấu hình: <F5> chỉ báo "No configuration found" của nvim-dap.
 
 local function dap()
   return require("dap")
