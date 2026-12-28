@@ -25,6 +25,7 @@ local specs = {
   { "Mofiqul/vscode.nvim" },
   { "AlexvZyl/nordic.nvim" },
   { "eldritch-theme/eldritch.nvim" },
+  { "Mofiqul/dracula.nvim" },
   -- zenbones dùng lush.nvim để dựng highlight.
   { "zenbones-theme/zenbones.nvim", dependencies = { "rktjmp/lush.nvim" } },
 }

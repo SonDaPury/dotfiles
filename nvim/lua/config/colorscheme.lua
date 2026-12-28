@@ -107,6 +107,9 @@ M.plugins = {
       require("eldritch").setup({ transparent = false })
     end,
   },
+  dracula = {
+    name = "dracula.nvim",
+  },
   zenbones = {
     name = "zenbones.nvim",
     setup = function()
@@ -262,6 +265,11 @@ add("eldritch", "Eldritch", {
   { id = "eldritch", variant = "Default", colorscheme = "eldritch", background = "dark" },
   { id = "eldritch-dark", variant = "Dark", colorscheme = "eldritch-dark", background = "dark" },
   { id = "eldritch-minimal", variant = "Minimal", colorscheme = "eldritch-minimal", background = "dark" },
+})
+
+add("dracula", "Dracula", {
+  { id = "dracula", variant = "Default", colorscheme = "dracula", background = "dark" },
+  { id = "dracula-soft", variant = "Soft", colorscheme = "dracula-soft", background = "dark" },
 })
 
 -- Zenbones: mỗi flavor là một colorscheme; flavor có cả hai nền thì tách
