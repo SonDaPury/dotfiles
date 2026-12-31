@@ -3,35 +3,15 @@
 -- cấu hình launch/attach. Project có .vscode/launch.json (type "debugpy" hoặc
 -- "python") thì các cấu hình trong đó cũng hiện trong danh sách chọn của <F5>.
 
-local platform = require("config.platform")
-
 local function notify_error(message)
   vim.notify(message, vim.log.levels.ERROR, { title = "Debug Python" })
-end
-
-local function venv_python(venv)
-  local python = vim.fs.joinpath(venv, platform.is_windows and "Scripts/python.exe" or "bin/python")
-  return vim.fn.executable(python) == 1 and python or nil
 end
 
 -- Python chạy chương trình: $VIRTUAL_ENV, rồi .venv/venv gần nhất tính từ `dir`
 -- đi lên, cuối cùng là Python trong PATH. Không cần cài debugpy vào venv: adapter
 -- của Mason tự đưa debugpy của nó vào chương trình.
 local function find_python(dir)
-  local active = vim.env.VIRTUAL_ENV
-  local python = active and active ~= "" and venv_python(active)
-  if python then
-    return python
-  end
-  for _, venv in
-    ipairs(vim.fs.find({ ".venv", "venv" }, { path = dir, upward = true, type = "directory", limit = math.huge }))
-  do
-    python = venv_python(venv)
-    if python then
-      return python
-    end
-  end
-  python = vim.fn.exepath("python3")
+  local python = require("util.python").find_venv(dir) or vim.fn.exepath("python3")
   return python ~= "" and python or vim.fn.exepath("python")
 end
 

@@ -1,6 +1,13 @@
 -- Nhận diện filetype bổ sung (native vim.filetype.add).
 
 vim.filetype.add({
+  -- Notebook: giữ filetype do jupytext đặt (python...), mặc định là json.
+  extension = {
+    ipynb = function(_, buf)
+      local ft = buf and vim.bo[buf].filetype or ""
+      return ft ~= "" and ft or "json"
+    end,
+  },
   -- Docker Compose và Docker Bake: filetype ghép để docker_language_server
   -- nhận ra, vẫn giữ syntax/LSP của yaml (yamlls) và hcl.
   filename = {

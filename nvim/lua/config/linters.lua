@@ -165,7 +165,24 @@ M.linters = {
   -- BasedPyright lo type checking; Ruff lo convention / bad practice.
   ruff = {
     filetypes = { "python" },
-    options = { cmd = venv_ruff },
+    options = {
+      cmd = venv_ruff,
+      -- Như bản gốc của nvim-lint, trừ tên file: notebook (.ipynb) mở dưới dạng
+      -- Python nên báo tên .py, nếu không ruff đọc stdin như JSON.
+      args = {
+        "check",
+        "--force-exclude",
+        "--quiet",
+        "--stdin-filename",
+        function()
+          return (vim.api.nvim_buf_get_name(0):gsub("%.ipynb$", ".py"))
+        end,
+        "--no-fix",
+        "--output-format",
+        "json",
+        "-",
+      },
+    },
   },
   -- Parser riêng: parser có sẵn đưa cả mức lỗi vào message và mất mã rule.
   ["markdownlint-cli2"] = {

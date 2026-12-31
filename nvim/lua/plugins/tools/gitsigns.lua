@@ -77,6 +77,10 @@ end
 -- Keymap buffer-local khi Gitsigns attach.
 local function on_attach(buf)
   local name = vim.api.nvim_buf_get_name(buf)
+  -- Notebook hiện dưới dạng Python, luôn khác JSON trong git: hunk vô nghĩa.
+  if name:find("%.ipynb$") then
+    return false
+  end
   local stat = vim.uv.fs_stat(name)
   if (stat and stat.size > MAX_FILE_SIZE) or vim.b[buf].large_file then
     return false

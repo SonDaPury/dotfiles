@@ -53,7 +53,21 @@ M.formatters = {
   },
   stylua = { filetypes = { "lua" } },
   ["clang-format"] = { filetypes = { "c", "cpp" } },
-  ruff_format = { mason_package = "ruff", filetypes = { "python" } },
+  -- Notebook (.ipynb) mở dưới dạng Python: báo tên .py để ruff không đọc stdin
+  -- như JSON; có magic (%, !) thì bỏ qua vì đó không phải cú pháp Python.
+  ruff_format = {
+    mason_package = "ruff",
+    filetypes = { "python" },
+    options = {
+      args = function(_, ctx)
+        local name = ctx.filename:gsub("%.ipynb$", ".py")
+        return { "format", "--force-exclude", "--stdin-filename", name, "-" }
+      end,
+      condition = function(_, ctx)
+        return not ctx.filename:find("%.ipynb$") or not require("util.notebook").has_magic(ctx.buf)
+      end,
+    },
+  },
   shfmt = { filetypes = { "sh", "bash" } },
   taplo = { filetypes = { "toml" } },
 }
