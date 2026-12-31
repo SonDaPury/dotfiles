@@ -1,6 +1,6 @@
 -- Debugging: nvim-dap (engine), nvim-dap-ui (giao diện), nvim-dap-virtual-text
 -- (giá trị biến inline). Chỉ hạ tầng; adapter của từng ngôn ngữ ở file riêng
--- (C/C++: debugging-cpp.lua).
+-- (C/C++: debugging-cpp.lua, Python: debugging-python.lua).
 --
 -- Thêm ngôn ngữ sau này (không cần sửa file này):
 --   - Cài adapter qua Mason (ensure_installed của mason.lua, vd. "codelldb").
